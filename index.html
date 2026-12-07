@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una domanda importante ❤️</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ffb6c1,#ffd1dc,#fff0f5);
+        overflow:hidden;
+    }
+
+    .container{
+        text-align:center;
+        padding:30px;
+    }
+
+    h1{
+        color:#d63384;
+        margin-bottom:40px;
+        font-size:clamp(2rem,4vw,3.5rem);
+        text-shadow:2px 2px 8px rgba(0,0,0,.1);
+    }
+
+    .buttons{
+        position:relative;
+        width:500px;
+        max-width:90vw;
+        height:220px;
+        margin:auto;
+    }
+
+    button{
+        border:none;
+        cursor:pointer;
+        border-radius:15px;
+        font-weight:bold;
+        transition:.25s;
+        box-shadow:0 8px 20px rgba(0,0,0,.15);
+    }
+
+    #yesBtn{
+        background:#28a745;
+        color:white;
+        width:140px;
+        height:70px;
+        font-size:1.4rem;
+        position:absolute;
+        left:90px;
+        top:70px;
+    }
+
+    #noBtn{
+        background:#dc3545;
+        color:white;
+        width:140px;
+        height:70px;
+        font-size:1.4rem;
+        position:absolute;
+        right:90px;
+        top:70px;
+    }
+
+    #message{
+        display:none;
+        font-size:4rem;
+        color:#d63384;
+        font-weight:bold;
+        animation:pop .6s ease;
+    }
+
+    .heart{
+        position:fixed;
+        font-size:30px;
+        animation:floatUp 3s linear forwards;
+        pointer-events:none;
+    }
+
+    @keyframes floatUp{
+        from{
+            transform:translateY(0);
+            opacity:1;
+        }
+        to{
+            transform:translateY(-300px);
+            opacity:0;
+        }
+    }
+
+    @keyframes pop{
+        0%{transform:scale(.5);}
+        100%{transform:scale(1);}
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="question">
+        <h1>💖 Giulia, vuoi uscire con Kiro venerdì? 💖</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">SÌ ❤️</button>
+            <button id="noBtn">NO 😈</button>
+        </div>
+    </div>
+
+    <div id="message">
+        ❤️ Brava Nina ❤️
+    </div>
+
+</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const question = document.getElementById('question');
+const message = document.getElementById('message');
+
+let scale = 1;
+
+function moveNoButton() {
+
+    scale += 0.15;
+
+    yesBtn.style.transform = `scale(${scale})`;
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+    noBtn.style.right = 'auto';
+}
+
+noBtn.addEventListener('mouseover', moveNoButton);
+noBtn.addEventListener('click', moveNoButton);
+
+yesBtn.addEventListener('click', () => {
+
+    question.style.display = 'none';
+    message.style.display = 'block';
+
+    for(let i = 0; i < 40; i++){
+        setTimeout(createHeart, i * 100);
+    }
+});
+
+function createHeart(){
+
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+
+    heart.innerHTML = ['❤️','💖','💕','💘'][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.bottom = '0px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    },3000);
+}
+</script>
+
+</body>
+</html>
